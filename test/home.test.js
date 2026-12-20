@@ -1,8 +1,22 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { build } from "./site.js";
+import { build, post } from "./site.js";
 
 test("the home page has my name as its heading", async () => {
   const pages = await build();
   assert.match(pages["/"], /<h1[^>]*>Gordon Smith<\/h1>/);
+});
+
+test("the home page lists posts, newest first", async () => {
+  const pages = await build({
+    posts: {
+      newer: post({ title: "Newer", description: "Came second.", date: "2027-02-14" }),
+      older: post({ title: "Older", description: "Came first.", date: "2027-01-31" }),
+    },
+  });
+  const entries = [...pages["/"].matchAll(/<a href="(.*?)"><strong>(.*?)<\/strong><span>(.*?)<\/span>/g)];
+  assert.deepEqual(entries.map(([, ...entry]) => entry), [
+    ["/posts/newer/", "Newer", "Came second."],
+    ["/posts/older/", "Older", "Came first."],
+  ]);
 });
