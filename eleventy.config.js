@@ -1,3 +1,5 @@
+import { IdAttributePlugin } from "@11ty/eleventy";
+
 export default function (config) {
   const publishing = process.env.ELEVENTY_RUN_MODE === "build";
 
@@ -6,6 +8,8 @@ export default function (config) {
     if (data.draft) return publishing ? false : undefined;
     if (!data.date) throw new Error(`${data.page.inputPath} needs a date, or draft: true.`);
   });
+
+  config.addPlugin(IdAttributePlugin);
 
   config.addFilter("readableDate", (date) =>
     new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(date),

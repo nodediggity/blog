@@ -17,3 +17,8 @@ test("quotes are curly in text, and left alone in code", async () => {
   const pages = await build({ posts: { "my-post": post({ body: `It's "quoted", and \`let a = "b"\` isn't.` }) } });
   assert.match(pages["/posts/my-post/"], /It’s “quoted”, and <code>let a = (?:"|&quot;)b(?:"|&quot;)<\/code> isn’t\./);
 });
+
+test("a heading can be linked to", async () => {
+  const pages = await build({ posts: { "my-post": post({ body: "## Finding the sessions" }) } });
+  assert.match(pages["/posts/my-post/"], /<h2 id="finding-the-sessions">/);
+});
