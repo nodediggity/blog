@@ -34,3 +34,7 @@ test("the sitemap lists the home page and published posts", async () => {
   const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
   assert.deepEqual(listed, [address("/"), address("/posts/done/")]);
 });
+
+test("addresses are on gordonsmith.dev", async () => {
+  assert.ok((await build())["/"].includes('<link rel="canonical" href="https://gordonsmith.dev/">'));
+});
