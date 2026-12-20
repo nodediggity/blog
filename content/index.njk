@@ -6,11 +6,15 @@ layout: base.njk
 
 <section>
   <h2>Writing</h2>
+  {%- if collections.posts.length %}
   <ul class="list">
   {%- for post in collections.posts | reverse %}
     {{ entry(post.url, post.data.title, post.data.description) }}
   {%- endfor %}
   </ul>
+  {%- else %}
+  <p class="empty">The first post is on its way. Follow the <a href="/feed.xml">RSS feed</a> to know when it’s here.</p>
+  {%- endif %}
 </section>
 
 <section>

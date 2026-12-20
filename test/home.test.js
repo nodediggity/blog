@@ -42,3 +42,8 @@ test("the home page links to my GitHub and the feed", async () => {
   assert.match(elsewhere, /<a href="https:\/\/github\.com\/nodediggity">GitHub<\/a>/);
   assert.match(elsewhere, /<a href="\/feed\.xml">RSS<\/a>/);
 });
+
+test("before the first post, the home page says that one is coming", async () => {
+  assert.match((await build())["/"], /The first post is on its way\./);
+  assert.doesNotMatch((await build({ posts: { one: post() } }))["/"], /on its way/);
+});
