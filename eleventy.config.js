@@ -1,4 +1,5 @@
 import { IdAttributePlugin } from "@11ty/eleventy";
+import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import codeLines from "./_includes/code-lines.js";
 import languages from "./_includes/languages.js";
@@ -18,6 +19,18 @@ export default function (config) {
   config.addPlugin(syntaxHighlight, {
     languages: ["bash", "objectivec"],
     init: languages,
+  });
+  config.addPlugin(feedPlugin, {
+    type: "atom",
+    outputPath: "/feed.xml",
+    collection: { name: "posts", limit: 0 },
+    metadata: {
+      language: site.language,
+      title: site.title,
+      subtitle: site.description,
+      base: site.url,
+      author: { name: site.author },
+    },
   });
 
   config.addFilter("readableDate", (date) =>
