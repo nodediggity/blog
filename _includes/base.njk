@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+</head>
+<body>
+  <header>
+    {% if page.url == "/" %}<h1 class="name">{{ site.author }}</h1>{% else %}<a class="name" href="/">{{ site.author }}</a>{% endif %}
+    <span>Mac and iOS developer</span>
+  </header>
+  <main>
+{{ content | safe }}
+  </main>
+</body>
+</html>
