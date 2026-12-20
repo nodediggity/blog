@@ -2,6 +2,7 @@ import { IdAttributePlugin } from "@11ty/eleventy";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import codeLines from "./_includes/code-lines.js";
 import languages from "./_includes/languages.js";
+import site from "./_data/site.js";
 
 export default function (config) {
   const publishing = process.env.ELEVENTY_RUN_MODE === "build";
@@ -23,6 +24,7 @@ export default function (config) {
     new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(date),
   );
   config.addFilter("isoDate", (date) => date.toISOString().slice(0, 10));
+  config.addFilter("absolute", (path) => new URL(path, site.url).href);
 
   // Curly quotes and proper dashes, outside code.
   config.amendLibrary("md", (md) => md.set({ typographer: true }));
