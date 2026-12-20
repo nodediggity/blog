@@ -1,4 +1,11 @@
 export default function (config) {
+  const publishing = process.env.ELEVENTY_RUN_MODE === "build";
+
+  // Drafts show with `npm start`, and are left out of `npm run build`.
+  config.addPreprocessor("drafts", "md", (data) => {
+    if (data.draft && publishing) return false;
+  });
+
   config.addFilter("readableDate", (date) =>
     new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(date),
   );

@@ -3,6 +3,6 @@ layout: base.njk
 ---
 <article>
   <h1>{{ title }}</h1>
-  <p class="date"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
+  <p class="date">{% if draft %}Draft{% else %}<time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% endif %}</p>
 {{ content | safe }}
 </article>
