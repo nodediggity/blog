@@ -14,8 +14,13 @@ export async function build({ posts = {}, mode = "build" } = {}) {
     },
   });
 
-  const pages = await site.toJSON();
+  const pages = await site.toJSON().catch((error) => Promise.reject(cause(error)));
   return Object.fromEntries(pages.map(({ url, content }) => [url, content]));
+}
+
+// 11ty wraps an error in its own, once for each step that it passes through.
+function cause(error) {
+  return error.originalError ? cause(error.originalError) : error;
 }
 
 export function post({ title = "A title", body = "Some text.", ...rest } = {}) {

@@ -3,7 +3,8 @@ export default function (config) {
 
   // Drafts show with `npm start`, and are left out of `npm run build`.
   config.addPreprocessor("drafts", "md", (data) => {
-    if (data.draft && publishing) return false;
+    if (data.draft) return publishing ? false : undefined;
+    if (!data.date) throw new Error(`${data.page.inputPath} needs a date, or draft: true.`);
   });
 
   config.addFilter("readableDate", (date) =>

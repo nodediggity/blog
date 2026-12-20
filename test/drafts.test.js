@@ -15,3 +15,7 @@ test("a draft shows in the preview, marked as one", async () => {
   assert.match(pages["/posts/draft/"], /<p class="date">Draft<\/p>/);
   assert.match(pages["/"], /Unfinished/);
 });
+
+test("a post that's neither dated nor a draft stops the build", async () => {
+  await assert.rejects(build({ posts: { undated: post({ date: undefined }) } }), /undated\.md needs a date, or draft: true/);
+});
