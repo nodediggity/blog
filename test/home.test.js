@@ -36,9 +36,10 @@ test("the home page lists my projects", async () => {
   assert.match(projects, /<strong>spotlight-exclude<\/strong>/);
 });
 
-test("the home page links to my GitHub and the feed", async () => {
+test("the home page links to my GitHub, Twitter and the feed", async () => {
   const elsewhere = section((await build())["/"], "Elsewhere");
   assert.match(elsewhere, /<a href="https:\/\/github\.com\/nodediggity">GitHub<\/a>/);
+  assert.match(elsewhere, /<a href="https:\/\/x\.com\/nodediggity">Twitter<\/a>/);
   assert.match(elsewhere, /<a href="\/feed\.xml">RSS<\/a>/);
 });
 
