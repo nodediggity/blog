@@ -12,6 +12,7 @@ export default function (config) {
     if (!data.date) throw new Error(`${data.page.inputPath} needs a date, or draft: true.`);
   });
 
+  config.addPassthroughCopy({ public: "/" });
   config.addPlugin(IdAttributePlugin);
   config.addPlugin(syntaxHighlight, {
     languages: ["bash", "objectivec"],

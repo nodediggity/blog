@@ -7,3 +7,7 @@ test("a page brings its styles with it, and no scripts", async () => {
   assert.match(page, /<style>:root \{/);
   assert.doesNotMatch(page, /<script|rel="stylesheet"/);
 });
+
+test("a page has an icon", async () => {
+  assert.match((await build())["/"], /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/);
+});
