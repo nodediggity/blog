@@ -1,15 +1,12 @@
 import { IdAttributePlugin } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
-import { checkAddress } from "./_includes/address.js";
 import codeLines from "./_includes/code-lines.js";
 import languages from "./_includes/languages.js";
 import site from "./_data/site.js";
 
 export default function (config) {
   const publishing = process.env.ELEVENTY_RUN_MODE === "build";
-
-  if (process.env.PUBLISH) checkAddress(site.url);
 
   // Drafts show with `npm start`, and are left out of `npm run build`.
   config.addPreprocessor("drafts", "md", (data) => {
