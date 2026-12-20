@@ -20,3 +20,9 @@ test("the home page lists posts, newest first", async () => {
     ["/posts/older/", "Older", "Came first."],
   ]);
 });
+
+test("the home page introduces me and what I'm working on", async () => {
+  const page = (await build())["/"];
+  assert.match(page, /I build apps for the Mac and iPhone/);
+  assert.match(page, /<a href="https:\/\/brim\.bar">Brim<\/a>/);
+});
