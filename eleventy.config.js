@@ -18,6 +18,12 @@ export default function (config) {
 
   // Curly quotes and proper dashes, outside code.
   config.amendLibrary("md", (md) => md.set({ typographer: true }));
+
+  // A wide table scrolls by itself, so the page never does.
+  config.amendLibrary("md", (md) => {
+    md.renderer.rules.table_open = () => '<div class="table" tabindex="0"><table>\n';
+    md.renderer.rules.table_close = () => "</table></div>\n";
+  });
 }
 
 export const config = {

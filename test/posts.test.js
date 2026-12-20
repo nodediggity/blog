@@ -22,3 +22,8 @@ test("a heading can be linked to", async () => {
   const pages = await build({ posts: { "my-post": post({ body: "## Finding the sessions" }) } });
   assert.match(pages["/posts/my-post/"], /<h2 id="finding-the-sessions">/);
 });
+
+test("a wide table scrolls by itself, and can be scrolled by keyboard", async () => {
+  const pages = await build({ posts: { "my-post": post({ body: "| a | b |\n| - | - |\n| 1 | 2 |" }) } });
+  assert.match(pages["/posts/my-post/"], /<div class="table" tabindex="0"><table>[\s\S]*<\/table><\/div>/);
+});

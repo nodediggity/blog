@@ -24,7 +24,7 @@ header span, .date, li a span { color: var(--quiet); }
 a { color: inherit; text-decoration-color: var(--quiet); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 3px; }
-strong, .name, h1, h2 { font-weight: 500; }
+strong, .name, h1, h2, th { font-weight: 500; }
 .name { text-decoration: none; }
 
 section { margin-top: 80px; }
@@ -38,7 +38,7 @@ h1, h2 { font-size: 1em; line-height: 1.5; text-wrap: balance; }
 h1 { margin: 0; }
 .date { margin: 0 0 32px; }
 article h2 { margin: 48px 0 12px; }
-p, ul, ol, blockquote { margin: 0 0 20px; }
+p, ul, ol, blockquote, .table { margin: 0 0 20px; }
 article ul, article ol { padding-left: 20px; }
 article li { margin-bottom: 8px; }
 article li::marker { color: var(--quiet); }
@@ -48,6 +48,10 @@ blockquote p { margin: 0; }
 code { font: .875em/1.6 var(--mono); }
 :not(pre) > code { padding: 2px 5px; border-radius: 4px; background: var(--fill); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 h2 > code { padding: 0; background: none; font-weight: 500; }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9375em; line-height: 1.5; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--quiet); }
 
 @media (min-width: 640px) {
   body { padding-top: 112px; padding-bottom: 128px; }
