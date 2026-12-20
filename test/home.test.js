@@ -25,10 +25,9 @@ test("the home page lists posts, newest first", async () => {
   ]);
 });
 
-test("the home page introduces me and what I'm working on", async () => {
+test("the home page introduces me and how I work", async () => {
   const page = (await build())["/"];
-  assert.match(page, /I build apps for the Mac and iPhone/);
-  assert.match(page, /<a href="https:\/\/brim\.bar">Brim<\/a>/);
+  assert.match(page, /I build apps for the Mac and iPhone, and I care about how they’re made/);
 });
 
 test("the home page lists my projects", async () => {
