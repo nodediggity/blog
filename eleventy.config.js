@@ -1,5 +1,6 @@
 import { IdAttributePlugin } from "@11ty/eleventy";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
+import codeLines from "./_includes/code-lines.js";
 import languages from "./_includes/languages.js";
 
 export default function (config) {
@@ -24,6 +25,11 @@ export default function (config) {
 
   // Curly quotes and proper dashes, outside code.
   config.amendLibrary("md", (md) => md.set({ typographer: true }));
+
+  config.amendLibrary("md", (md) => {
+    const fence = md.renderer.rules.fence;
+    md.renderer.rules.fence = (...args) => codeLines(fence(...args));
+  });
 
   // A wide table scrolls by itself, so the page never does.
   config.amendLibrary("md", (md) => {

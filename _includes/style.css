@@ -54,8 +54,11 @@ code { font: .875em/1.6 var(--mono); }
 :not(pre) > code { padding: 2px 5px; border-radius: 4px; background: var(--fill); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 h2 > code { padding: 0; background: none; font-weight: 500; }
 /* Dark in both modes: every light-dark() colour inside follows. */
-pre { color-scheme: dark; color: var(--text); padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--fill); line-height: 1.6; overflow-x: auto; }
-pre code { font-size: 13px; }
+pre { color-scheme: dark; color: var(--text); padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--fill); line-height: 1.6; }
+pre code { font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.line { display: block; --hang: calc((var(--indent, 0) + 2) * 1ch); padding-left: var(--hang); text-indent: calc(-1 * var(--hang)); }
+.line.long { word-break: break-all; }
+.token.parameter { white-space: nowrap; }
 .table { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .9375em; line-height: 1.5; font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
