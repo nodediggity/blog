@@ -1,4 +1,5 @@
 import { IdAttributePlugin } from "@11ty/eleventy";
+import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 
 export default function (config) {
   const publishing = process.env.ELEVENTY_RUN_MODE === "build";
@@ -10,6 +11,7 @@ export default function (config) {
   });
 
   config.addPlugin(IdAttributePlugin);
+  config.addPlugin(syntaxHighlight);
 
   config.addFilter("readableDate", (date) =>
     new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(date),

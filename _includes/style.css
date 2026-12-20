@@ -5,6 +5,11 @@
   --quiet: light-dark(#6b6b6b, #a0a0a0);
   --line: light-dark(#e6e6e6, #2a2a2a);
   --fill: light-dark(#f4f4f4, #1a1a1a);
+  --keyword: #ff7b72;
+  --function: #d2a8ff;
+  --type: #ffa657;
+  --string: #a5d6ff;
+  --number: #79c0ff;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
@@ -38,7 +43,7 @@ h1, h2 { font-size: 1em; line-height: 1.5; text-wrap: balance; }
 h1 { margin: 0; }
 .date { margin: 0 0 32px; }
 article h2 { margin: 48px 0 12px; }
-p, ul, ol, blockquote, .table { margin: 0 0 20px; }
+p, ul, ol, pre, blockquote, .table { margin: 0 0 20px; }
 article ul, article ol { padding-left: 20px; }
 article li { margin-bottom: 8px; }
 article li::marker { color: var(--quiet); }
@@ -48,10 +53,20 @@ blockquote p { margin: 0; }
 code { font: .875em/1.6 var(--mono); }
 :not(pre) > code { padding: 2px 5px; border-radius: 4px; background: var(--fill); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 h2 > code { padding: 0; background: none; font-weight: 500; }
+/* Dark in both modes: every light-dark() colour inside follows. */
+pre { color-scheme: dark; color: var(--text); padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--fill); line-height: 1.6; overflow-x: auto; }
+pre code { font-size: 13px; }
 .table { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .9375em; line-height: 1.5; font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { color: var(--quiet); }
+
+.token.comment { color: var(--quiet); }
+.token.keyword, .token.directive, .token.builtin { color: var(--keyword); }
+.token.function, .token.tag { color: var(--function); }
+.token.class-name:not(.builtin), .token.variable { color: var(--type); }
+.token.string, .token.string-literal { color: var(--string); }
+.token.number, .token.boolean, .token.constant, .token.parameter, .token.property { color: var(--number); }
 
 @media (min-width: 640px) {
   body { padding-top: 112px; padding-bottom: 128px; }
