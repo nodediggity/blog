@@ -11,6 +11,9 @@ export default function (config) {
     new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(date),
   );
   config.addFilter("isoDate", (date) => date.toISOString().slice(0, 10));
+
+  // Curly quotes and proper dashes, outside code.
+  config.amendLibrary("md", (md) => md.set({ typographer: true }));
 }
 
 export const config = {

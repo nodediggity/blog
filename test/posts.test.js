@@ -12,3 +12,8 @@ test("a post shows the date it was published", async () => {
   const pages = await build({ posts: { "my-post": post({ date: "2027-01-31" }) } });
   assert.match(pages["/posts/my-post/"], /<time datetime="2027-01-31">31 January 2027<\/time>/);
 });
+
+test("quotes are curly in text, and left alone in code", async () => {
+  const pages = await build({ posts: { "my-post": post({ body: `It's "quoted", and \`let a = "b"\` isn't.` }) } });
+  assert.match(pages["/posts/my-post/"], /It’s “quoted”, and <code>let a = (?:"|&quot;)b(?:"|&quot;)<\/code> isn’t\./);
+});
