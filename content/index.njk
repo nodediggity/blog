@@ -1,13 +1,23 @@
 ---
 layout: base.njk
 ---
+{% from "list.njk" import entry %}
 <p>I build apps for the Mac and iPhone, mostly in Swift. At the moment I’m working on <a href="https://brim.bar">Brim</a>, a menu bar meter for Apple’s on-device model. I write here about the parts that took some working out.</p>
 
 <section>
   <h2>Writing</h2>
   <ul class="list">
   {%- for post in collections.posts | reverse %}
-    <li><a href="{{ post.url }}"><strong>{{ post.data.title }}</strong><span>{{ post.data.description }}</span></a></li>
+    {{ entry(post.url, post.data.title, post.data.description) }}
+  {%- endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <ul class="list">
+  {%- for project in projects %}
+    {{ entry(project.url, project.title, project.description) }}
   {%- endfor %}
   </ul>
 </section>
