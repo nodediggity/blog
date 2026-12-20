@@ -27,3 +27,10 @@ test("the home page is described by the site's own title and description", async
   assert.ok(page.includes(`<meta name="description" content="${site.description}">`));
   assert.ok(page.includes('<meta property="og:type" content="website">'));
 });
+
+test("the sitemap lists the home page and published posts", async () => {
+  const posts = { done: post(), draft: post({ date: undefined, draft: true }) };
+  const sitemap = (await build({ posts }))["/sitemap.xml"];
+  const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
+  assert.deepEqual(listed, [address("/"), address("/posts/done/")]);
+});
