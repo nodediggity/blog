@@ -34,6 +34,7 @@ test("the home page lists my projects", async () => {
   const projects = section((await build())["/"], "Projects");
   assert.match(projects, /<a href="https:\/\/brim\.bar"><strong>Brim<\/strong><span>/);
   assert.match(projects, /<strong>spotlight-exclude<\/strong>/);
+  assert.match(projects, /<a href="https:\/\/stackpose\.com"><strong>stackpose<\/strong><span>/);
 });
 
 test("the home page links to my GitHub, Twitter and the feed", async () => {
