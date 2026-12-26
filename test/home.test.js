@@ -37,11 +37,15 @@ test("the home page lists my projects", async () => {
   assert.match(projects, /<a href="https:\/\/stackpose\.com"><strong>stackpose<\/strong><span>/);
 });
 
-test("the home page links to my GitHub, Twitter and the feed", async () => {
+test("the home page links to my GitHub, Twitter, npm and the feed, as named icons", async () => {
   const elsewhere = section((await build())["/"], "Elsewhere");
-  assert.match(elsewhere, /<a href="https:\/\/github\.com\/nodediggity">GitHub<\/a>/);
-  assert.match(elsewhere, /<a href="https:\/\/x\.com\/nodediggity">Twitter<\/a>/);
-  assert.match(elsewhere, /<a href="\/feed\.xml">RSS<\/a>/);
+  const links = [...elsewhere.matchAll(/<a href="(.*?)" aria-label="(.*?)"[^>]*><svg[^>]*aria-hidden="true"/g)];
+  assert.deepEqual(links.map(([, ...link]) => link), [
+    ["https://github.com/nodediggity", "GitHub"],
+    ["https://x.com/nodediggity", "Twitter"],
+    ["https://www.npmjs.com/~nodediggity", "npm"],
+    ["/feed.xml", "RSS"],
+  ]);
 });
 
 test("before the first post, the home page says that one is coming", async () => {

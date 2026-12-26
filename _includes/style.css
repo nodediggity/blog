@@ -38,6 +38,11 @@ section h2 { margin: 0 0 12px; }
 .list a { display: block; margin: 0 -16px; padding: 10px 16px; border-radius: 6px; text-decoration: none; line-height: 1.5; }
 .list a:hover { background: var(--fill); }
 .list strong, .list span { display: block; }
+/* The negative margin lines the first icon up with the text above. */
+.elsewhere { display: flex; gap: 4px; margin: 0 -9px; padding: 0; list-style: none; }
+.elsewhere a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 6px; color: var(--quiet); }
+.elsewhere a:hover { color: var(--text); background: var(--fill); }
+.elsewhere svg { width: 18px; height: 18px; fill: currentColor; }
 
 h1, h2 { font-size: 1em; line-height: 1.5; text-wrap: balance; }
 h1 { margin: 0; }
